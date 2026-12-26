@@ -20,6 +20,11 @@
   padding-left: 0;
   padding-right: 0;
 }
+.ft-site .trade-strip > span,
+.ft-site .trade-strip strong,
+.ft-site .trade-strip svg {
+  color: #000;
+}
 @media (max-width: 600px) {
   .ft-site { --site-page-gutter: 16px; }
 }
