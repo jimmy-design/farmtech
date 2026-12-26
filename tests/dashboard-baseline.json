@@ -1,0 +1,622 @@
+{
+  "390": {
+    ".credit-card": {
+      "w": 191.109375,
+      "h": 242,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 152.890625,
+      "h": 242,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 172,
+      "h": 176.59375,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 354,
+      "h": 83,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 216,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 216,
+      "h": 54,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 216,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 216,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 629.390625,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 629.390625,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "600": {
+    ".credit-card": {
+      "w": 307.765625,
+      "h": 242,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 246.234375,
+      "h": 242,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 277,
+      "h": 176,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 564,
+      "h": 83,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 216,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 216,
+      "h": 54,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 216,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 216,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 629.390625,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 629.390625,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "720": {
+    ".credit-card": {
+      "w": 374.4375,
+      "h": 242,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 299.546875,
+      "h": 242,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 337,
+      "h": 176,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 684,
+      "h": 83,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 216,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 216,
+      "h": 54,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 216,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 216,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 682,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 682,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "768": {
+    ".credit-card": {
+      "w": 286,
+      "h": 263,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 220,
+      "h": 263,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 254,
+      "h": 164,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 518,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 171,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 171,
+      "h": 54,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 171,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 171,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 629.390625,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 629.390625,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "1000": {
+    ".credit-card": {
+      "w": 417.125,
+      "h": 263,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 320.875,
+      "h": 263,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 370,
+      "h": 164,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 750,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 171,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 171,
+      "h": 54,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 171,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 171,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 748,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 748,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "1024": {
+    ".credit-card": {
+      "w": 309.671875,
+      "h": 285,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 210.65625,
+      "h": 285,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 181.25,
+      "h": 180,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 755,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 190,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 190,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 190,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 190,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 753,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 753,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "1200": {
+    ".credit-card": {
+      "w": 384.21875,
+      "h": 285,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 261.390625,
+      "h": 285,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 225.25,
+      "h": 180,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 931,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 190,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 190,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 190,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 190,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 929,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 929,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "1280": {
+    ".credit-card": {
+      "w": 390.15625,
+      "h": 290,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 265.421875,
+      "h": 290,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 228.25,
+      "h": 184,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 955,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 212,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 212,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 212,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 212,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 953,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 953,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "1440": {
+    ".credit-card": {
+      "w": 457.9375,
+      "h": 290,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 311.53125,
+      "h": 290,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 268.25,
+      "h": 184,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 1115,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 212,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 212,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 212,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 212,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 1113,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 1113,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  },
+  "1600": {
+    ".credit-card": {
+      "w": 521.484375,
+      "h": 290,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".stat-card": {
+      "w": 354.75,
+      "h": 290,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".product-card": {
+      "w": 308.25,
+      "h": 200,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".page-heading": {
+      "w": 1275,
+      "h": 89,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".growth-box": {
+      "w": 212,
+      "h": 173.5,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".workspace": {
+      "w": 212,
+      "h": 60,
+      "font": "13px",
+      "line": "normal"
+    },
+    ".nav-item": {
+      "w": 212,
+      "h": 45,
+      "font": "12px",
+      "line": "normal"
+    },
+    ".account": {
+      "w": 212,
+      "h": 76,
+      "font": "13px",
+      "line": "normal"
+    },
+    "tbody tr": {
+      "w": 1273,
+      "h": 68,
+      "font": "13px",
+      "line": "normal"
+    },
+    "thead tr": {
+      "w": 1273,
+      "h": 35,
+      "font": "13px",
+      "line": "normal"
+    }
+  }
+}

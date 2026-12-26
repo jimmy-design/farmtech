@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+test-results/
+playwright-report/
+.qodo/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

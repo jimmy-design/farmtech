@@ -1,0 +1,35 @@
+/* Display the supplied artwork directly, framing out its surrounding margin. */
+.brand-artwork {
+  display: block;
+  position: relative;
+  width: 240px;
+  aspect-ratio: 1984 / 348;
+  overflow: hidden;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.brand-artwork > img {
+  display: block;
+  position: absolute;
+  width: 109.4758%;
+  max-width: none;
+  height: auto;
+  left: -6.8548%;
+  top: -56.3218%;
+}
+.sidebar .logo { padding-left: 0; }
+.sidebar .brand-artwork { width: 100%; max-width: 202px; }
+.ft-site .site-brand { display: inline-flex; padding: 0; line-height: 0; }
+.ft-site .site-brand > .brand-artwork {
+  width: 240px;
+  height: auto;
+  border-radius: 0;
+  background: none;
+}
+.ft-site .preview-top .brand-artwork { width: 115px; }
+@media(max-width:1100px) {
+  .ft-site .site-brand > .brand-artwork { width: 220px; }
+}
+@media(max-width:600px) {
+  .ft-site .site-brand > .brand-artwork { width: 235px; }
+}

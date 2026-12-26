@@ -1,0 +1,25 @@
+/* One shared content boundary from the navigation through the footer. */
+.ft-site {
+  --site-content-max: 1530px;
+  --site-page-gutter: 32px;
+}
+.ft-site .site-nav,
+.ft-site .site-section,
+.ft-site .trade-strip,
+.ft-site .site-footer,
+.ft-site .site-hero.site-banner-hero {
+  width: calc(100% - var(--site-page-gutter) * 2);
+  max-width: var(--site-content-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+.ft-site .site-nav,
+.ft-site .site-section,
+.ft-site .trade-strip,
+.ft-site .site-footer {
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (max-width: 600px) {
+  .ft-site { --site-page-gutter: 16px; }
+}

@@ -1,0 +1,81 @@
+.modal.application-modal {
+  width: 920px;
+  max-width: calc(100vw - 40px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e9db;
+  border-radius: 14px;
+  background: #fff;
+}
+.application-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px 30px;
+  border-bottom: 1px solid #e6ecdf;
+  flex-shrink: 0;
+}
+.application-header .brand-artwork { width: 180px; }
+.application-header > span:not(.brand-artwork) { color: #8a987a; font-size: 11px; letter-spacing: 1.5px; }
+.application-header > button { margin-left: auto; flex-shrink: 0; }
+.application-modal form.application-form { display: flex; flex-direction: column; gap: 0; margin: 0; min-height: 0; overflow: hidden; }
+.application-body { overflow-y: auto; overscroll-behavior: contain; padding: 26px 30px; }
+.application-section + .application-section { padding-top: 25px; margin-top: 25px; border-top: 1px solid #e7ecdf; }
+.application-section-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 21px; }
+.application-section-heading > span { display: grid; place-items: center; height: 36px; width: 36px; background: #eef4e6; border: 1px solid #dfe9d3; color: #809866; border-radius: 9px; flex-shrink: 0; }
+.application-modal .application-section-heading h2 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.4px; }
+.application-section-heading p { font-size: 13px; line-height: 1.6; color: #8d9b7f; margin-top: 4px; }
+.application-section-heading > small { margin-left: auto; color: #adb99d; font-size: 13px; }
+.application-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 19px 22px; }
+.application-modal .application-fields > label { display: block; font-size: 15px; line-height: 1.6; font-weight: 500; color: #627653; }
+.application-fields .required-mark { color: #88a466; margin-left: 2px; }
+.application-fields .optional-label { color: #a0ac94; font-size: 11px; font-weight: 400; margin-left: 6px; }
+.application-modal .application-fields input,
+.application-modal .application-fields select,
+.application-modal .application-fields textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  border: 1px solid #dfe7d6;
+  background: #fbfcf9;
+  padding: 11px 13px;
+  border-radius: 6px;
+  color: #385431;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.application-modal input::placeholder,.application-modal textarea::placeholder { color: #a4ae99; opacity: 1; }
+.application-modal .application-fields select { text-overflow: ellipsis; padding-right: 26px; }
+.application-modal .application-fields textarea { min-height: 85px; resize: vertical; }
+.application-fields .application-wide { grid-column: 1 / -1; }
+.application-modal .application-consent { display: flex; flex-direction: row; align-items: flex-start; gap: 11px; margin-top: 25px; color: #849575; font-size: 13px; font-weight: 400; line-height: 1.7; }
+.application-modal .application-consent input { width: 17px; height: 17px; margin: 3px 0 0; padding: 0; flex-shrink: 0; accent-color: #315b3c; }
+.application-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 30px; background: #f8faf4; border-top: 1px solid #e5ecdc; flex-shrink: 0; }
+.application-footer > span { color: #98a58a; font-size: 12px; line-height: 1.5; }
+.application-footer > span b { font-weight: 500; color: #7f9a61; }
+.application-footer > div { display: flex; gap: 18px; align-items: center; }
+.application-modal .application-footer .primary { margin: 0; padding: 12px 18px; font-size: 15px; line-height: 1.5; }
+.application-cancel { border: 0; background: none; color: #81926e; padding: 9px 0; font-size: 14px; }
+@media(max-width:600px) {
+  .application-backdrop { padding: 12px; }
+  .modal.application-modal { max-width: calc(100vw - 24px); max-height: 95vh; max-height: 95dvh; border-radius: 10px; }
+  .application-header { padding: 18px; gap: 12px; }
+  .application-header .brand-artwork { width: 153px; }
+  .application-header > span:not(.brand-artwork) { font-size: 8px; letter-spacing: .8px; max-width: 80px; }
+  .application-body { padding: 22px 18px; }
+  .application-fields { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .application-modal .application-section-heading h2 { font-size: 18px; }
+  .application-section-heading p { font-size: 12px; }
+  .application-section-heading > small { font-size: 11px; }
+  .application-modal .application-fields > label { font-size: 14px; }
+  .application-section-heading { gap: 10px; }
+  .application-footer { flex-direction: column; align-items: stretch; gap: 11px; padding: 14px 18px; }
+  .application-footer > span { font-size: 11px; }
+  .application-footer > div { justify-content: space-between; }
+  .application-modal .application-footer .primary { font-size: 14px; }
+}
