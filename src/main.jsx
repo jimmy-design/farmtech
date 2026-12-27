@@ -5,6 +5,7 @@ import './style.css';
 import Website from './Website';
 import BrandLogo from './BrandLogo';
 import ApplicationModal from './ApplicationModal';
+import './theme.css';
 
 const money=n=>'KES '+Number(n).toLocaleString('en-KE');
 const initial=[{id:'FT-2026-0142',name:'Inventory restocking',partner:'East Africa Seed Co.',type:'Stockist financing',amount:185000,date:'28 Dec 2026',status:'Active'},{id:'FT-2026-0138',name:'Maize supply invoice',partner:'Unga Limited',type:'Supplier financing',amount:320000,date:'04 Jan 2027',status:'Active'},{id:'FT-2026-0131',name:'Working capital',partner:'Agri credit line',type:'Credit line',amount:145000,date:'20 Dec 2026',status:'Repaid'}];
