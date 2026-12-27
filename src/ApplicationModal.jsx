@@ -5,7 +5,7 @@ import './application-modal.css';
 
 const counties = ['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang’a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita Taveta','Tana River','Tharaka Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'];
 
-export default function ApplicationModal({onClose, onSubmit}) {
+export default function ApplicationModal({onClose, onSubmit, busy=false, error=''}) {
   const dialog = useRef(null);
   useEffect(() => {
     const previous = document.activeElement;
@@ -35,6 +35,7 @@ export default function ApplicationModal({onClose, onSubmit}) {
       <header className="application-header"><BrandLogo/><span>BUSINESS APPLICATION</span><button className="icon-btn" type="button" onClick={onClose} aria-label="Close application"><X size={22}/></button></header>
       <form className="application-form" onSubmit={onSubmit}>
         <div className="application-body">
+          {error&&<p className="form-error" role="alert">{error}</p>}
           <section className="application-section" aria-labelledby="application-contact">
             <div className="application-section-heading"><span><UserRound size={19}/></span><div><h2 id="application-contact">Your contact details</h2><p>Who should we contact about this application?</p></div><small>01</small></div>
             <div className="application-fields">
@@ -70,7 +71,7 @@ export default function ApplicationModal({onClose, onSubmit}) {
           </section>
           <label className="application-consent"><input name="authorized" type="checkbox" required/><span>I confirm I am authorized to apply on behalf of this business and the information provided is accurate.</span></label>
         </div>
-        <footer className="application-footer"><span>Fields marked <b>*</b> are required.</span><div><button type="button" className="application-cancel" onClick={onClose}>Cancel</button><button type="submit" className="primary">Submit application <ArrowRight size={18}/></button></div></footer>
+        <footer className="application-footer"><span>Fields marked <b>*</b> are required.</span><div><button type="button" className="application-cancel" onClick={onClose} disabled={busy}>Cancel</button><button type="submit" className="primary" disabled={busy}>{busy?'Submitting…':'Submit application'} <ArrowRight size={18}/></button></div></footer>
       </form>
     </div>
   </div>;

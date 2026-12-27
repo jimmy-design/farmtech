@@ -1,0 +1,14 @@
+.form-error { color: #b91c1c; background: #fef2f2; padding: 12px; line-height: 1.5; margin: 12px 0; font-size: 13px; }
+.form-success { color: #166534; background: #f0fdf4; padding: 12px; line-height: 1.5; margin: 12px 0; font-size: 13px; }
+.auth-options { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+.workspace-modal .checkbox-label { flex-direction: row; align-items: center; }
+.workspace-modal .detail { line-height: 1.5; overflow-wrap: anywhere; }
+.workspace-modal .detail strong { max-width: 65%; }
+.document-list { border-top: 1px solid #e2e8f0; margin-top: 24px; padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.document-list .text-btn { text-align: left; justify-content: flex-start; overflow-wrap: anywhere; }
+.support-item { padding: 20px; border-top: 1px solid #e2e8f0; line-height: 1.6; }
+.support-item form { display: grid; gap: 12px; margin-top: 12px; }
+.review-actions { display: flex; gap: 8px; }
+.workspace-status { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; line-height: 1.5; }
+.workspace-loading { padding: 30px; color: #475569; }
+button:disabled { cursor: wait; opacity: .6; }
