@@ -3,6 +3,8 @@ dist/
 .env
 .env.*
 !.env.example
+# Browser-safe public settings shipped with production builds.
+!.env.production
 test-results/
 playwright-report/
 .qodo/

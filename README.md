@@ -36,7 +36,7 @@ The repository is prepared for a fresh project. It does not provision a hosted p
 
 If using the Supabase CLI instead of the SQL editor, authenticate locally, run `npx supabase link --project-ref YOUR_PROJECT_REF`, review `npx supabase db push --dry-run`, then run `npx supabase db push`. Apply the migration once using one method. The included `supabase/config.toml` also supports a local Supabase stack when Docker is available.
 
-For deployment, configure the same two public variables in the hosting platform **before building**; Vite embeds them at build time. Changing only runtime variables on an already-built static site does not reconnect it.
+Production builds load the checked-in `.env.production`, which contains this project's public URL and browser-safe publishable key. A fresh checkout can build a connected site without `.env.local` or additional hosting settings. Private environment files remain ignored. To target another project, override both public variables in the hosting platform **before building**; Vite embeds them at build time. Changing only runtime variables on an already-built static site does not reconnect it. Never add secret/service-role keys or database passwords to `.env.production`.
 
 ## Data and access
 
@@ -78,12 +78,15 @@ npx playwright install chromium
 npm run build
 npm run test:db
 npm run test:integration
+npm run test:production
 npm run test:e2e
 ```
 
 `test:db` executes the actual migration against embedded PostgreSQL (PGlite), with test stubs for Supabase-owned Auth/Storage schemas. It checks role escalation, customer isolation, limits, approvals, duplicate payments, balance changes, transaction immutability, support, and private documents. It does not replace testing a deployed Supabase project.
 
 `test:integration` starts an isolated configured app on port 5174 and mocks Supabase HTTP responses to check sign-in, role-dependent screens, saved requests/reviews, sign-out, and error states. It does not use a hosted database.
+
+`test:production` builds with only the committed production configuration, excluding local/private environment files, then verifies that browser sign-in reaches the configured Supabase endpoint using a mocked authentication response. It does not create accounts or send emails.
 
 `test:e2e` checks the original isolated demo on port 5173, including card dimensions and responsive website interactions. Run it with no Supabase variables; stop any connected development server using that port first.
 
