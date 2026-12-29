@@ -92,7 +92,17 @@ button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 .ft-site .site-announcement a { color: #1b994b; }
 .ft-site .site-hero.site-banner-hero { background: #f8fafc; border-color: var(--border); }
 .ft-site .site-banner-hero::after {
-  background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 35%, #f8fafcf2 43%, #f8fafca6 53%, #f8fafc33 65%, transparent 77%);
+  background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 42%, #f8fafcf5 65%, #f8fafcbd 76%, transparent 88%);
+}
+@media (max-width: 1100px) {
+  .ft-site .site-banner-hero::after {
+    background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 50%, #f8fafcf2 82%, #f8fafc33 100%);
+  }
+}
+@media (max-width: 600px) {
+  .ft-site .site-banner-hero::after {
+    background: linear-gradient(90deg, #f8fafcfa, #f8fafce8);
+  }
 }
 .ft-site .site-banner-copy h1 span, .ft-site .site-hero em { color: var(--brand); }
 .ft-site .site-final-cta { background: #082f49; color: #fff; }

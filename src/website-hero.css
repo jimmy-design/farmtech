@@ -53,7 +53,8 @@
 .site-banner-copy > p {
   font-size: 17px;
   line-height: 1.65;
-  color: #8c987a;
+  color: var(--text-secondary, #334155);
+  font-weight: 450;
   margin: 0;
 }
 .site-banner-link {
