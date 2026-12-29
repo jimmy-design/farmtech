@@ -28,7 +28,13 @@ try {
     authRequested=true;
     await route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({code:'invalid_credentials',msg:'Invalid login credentials'})});
   });
-  await page.goto('http://127.0.0.1:5175');
+  await page.goto('http://127.0.0.1:5175/buyers-and-sellers');
+  assert.equal(await page.locator('.trade-network-page').count(),1);
+  assert.equal(await page.locator('.site-banner-hero').count(),0);
+  await page.reload();
+  await page.getByRole('button',{name:'Find buyers',exact:true}).waitFor();
+  await page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Home',exact:true}).click();
+  await page.locator('.site-banner-hero').waitFor();
   await page.getByRole('button',{name:'Members login',exact:true}).click();
   await page.getByLabel('Email address').fill('test@example.com');
   await page.getByLabel('Password',{exact:true}).fill('test-password');

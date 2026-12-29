@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/buyers-and-sellers", "destination": "/index.html" },
+    { "source": "/buyers-and-sellers/", "destination": "/index.html" }
+  ]
+}

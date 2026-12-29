@@ -2,9 +2,10 @@ import React, {useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,Handshake,ShoppingBasket,Store,X} from 'lucide-react';
 import './trade-network.css';
 
-export default function TradeNetwork({openModal}) {
-  return <section id="buyers-and-sellers" className="site-section trade-network" aria-labelledby="trade-network-title">
-    <div className="site-section-heading"><div><span className="site-kicker">GROW YOUR TRADING NETWORK</span><h2 id="trade-network-title">Meet buyers<br/><em>and sellers.</em></h2></div><p>Find your next trading relationship across the agricultural value chain. Tell us what you buy or sell and where you trade.</p></div>
+export default function TradeNetwork({openModal,standalone=false}) {
+  const Heading=standalone?'h1':'h2';
+  return <section id="buyers-and-sellers" className={'site-section trade-network'+(standalone?' standalone':'')} aria-labelledby="trade-network-title">
+    <div className="site-section-heading"><div><span className="site-kicker">GROW YOUR TRADING NETWORK</span><Heading id="trade-network-title">Meet buyers<br/><em>and sellers.</em></Heading></div><p>Find your next trading relationship across the agricultural value chain. Tell us what you buy or sell and where you trade.</p></div>
     <div className="trade-network-options">
       <article><span className="trade-network-icon"><ShoppingBasket size={30}/></span><h3>I’m looking for sellers</h3><p>Source produce, agricultural inputs, or stock for your business. Share your requirements to request an introduction to potential suppliers.</p><button className="site-link-button" onClick={()=>openModal({trade:'buyer'})}>Find sellers <ArrowUpRight size={18}/></button></article>
       <article><span className="trade-network-icon"><Store size={30}/></span><h3>I’m looking for buyers</h3><p>Reach traders, distributors, processors, and institutional buyers. Share what you supply and the areas you serve.</p><button className="site-link-button" onClick={()=>openModal({trade:'seller'})}>Find buyers <ArrowUpRight size={18}/></button></article>

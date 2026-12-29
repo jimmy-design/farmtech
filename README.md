@@ -70,7 +70,7 @@ Documents accept PDF, JPG, or PNG up to 10 MB in the private `business-documents
 5. After paying through an external channel, the customer submits the amount and payment reference under **Repayments**. The balance stays unchanged while confirmation is pending.
 6. The administrator verifies receipt externally, then confirms or rejects the repayment. Only a confirmed repayment reduces outstanding principal and restores credit. Partial repayments are supported.
 7. Customers send support requests through **Help & support**. Administrators see the support queue there and can respond. Updates appear in the customer's notifications.
-8. The website's **Meet buyers and sellers** menu opens trade introduction options. Visitors choose **Find buyers** or **Find sellers**, sign in, and share their products, location, quantity, and contact details. These requests are saved as support tickets for administrator follow-up. No private business directory is exposed. In the isolated demo, introduction requests stay in browser localStorage.
+8. The website's **Meet buyers and sellers** menu opens the standalone `/buyers-and-sellers` page. Visitors choose **Find buyers** or **Find sellers**, sign in, and share their products, location, quantity, and contact details. These requests are saved as support tickets for administrator follow-up. No private business directory is exposed. In the isolated demo, introduction requests stay in browser localStorage. The page supports direct links, refresh, and browser back/forward navigation. `vercel.json` routes direct requests for this page to the React app; other static hosts should configure an equivalent SPA fallback for this path.
 
 ## Verification
 

@@ -34,7 +34,7 @@ test('mobile buyers and sellers menu opens introduction forms and saves a demo r
   await page.getByRole('button',{name:'Visit website'}).click();
   await page.getByRole('button',{name:'Toggle navigation'}).click();
   await page.getByRole('navigation',{name:'Website navigation'}).getByRole('link',{name:'Meet buyers and sellers',exact:true}).click();
-  await expect(page).toHaveURL(/#buyers-and-sellers$/);
+  await expect(page).toHaveURL(/\/buyers-and-sellers$/);
   await expect(page.getByRole('button',{name:'Toggle navigation'})).toHaveAttribute('aria-expanded','false');
   await page.getByRole('button',{name:'Find sellers',exact:true}).click();
   const dialog=page.getByRole('dialog',{name:'Find sellers for your business'});
@@ -52,6 +52,33 @@ test('mobile buyers and sellers menu opens introduction forms and saves a demo r
   await expect(page.getByRole('button',{name:'Find buyers',exact:true})).toBeFocused();
   await expect(page.locator('body')).toHaveJSProperty('scrollWidth',390);
 });
+
+for(const width of [390,1440]){
+  test(`buyers and sellers has its own refreshable page at ${width}px`,async({page})=>{
+    await page.setViewportSize({width,height:1000});
+    await page.goto('/buyers-and-sellers');
+    await expect(page).toHaveTitle('Meet buyers and sellers | Farmtech');
+    await expect(page.getByRole('heading',{level:1})).toHaveText('Meet buyersand sellers.');
+    await expect(page.locator('.site-banner-hero')).toHaveCount(0);
+    await expect(page.locator('#solutions')).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Find buyers',exact:true})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Find sellers',exact:true})).toBeVisible();
+    await expect(page.locator('body')).toHaveJSProperty('scrollWidth',width);
+    await page.reload();
+    await expect(page.getByRole('heading',{level:1})).toContainText('Meet buyers');
+    await page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Home',exact:true}).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('.site-banner-hero')).toBeVisible();
+    await expect(page.locator('#buyers-and-sellers')).toHaveCount(0);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/buyers-and-sellers$/);
+    await expect(page.locator('.trade-network-page')).toBeVisible();
+    if(width<1201)await page.getByRole('button',{name:'Toggle navigation'}).click();
+    await page.getByRole('navigation',{name:'Website navigation'}).getByRole('link',{name:'Sectors we serve',exact:true}).click();
+    await expect(page).toHaveURL(/\/#sectors$/);
+    await expect(page.locator('#sectors')).toBeInViewport();
+  });
+}
 
 test('expanded application validates business details and submits the demo', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 1000});

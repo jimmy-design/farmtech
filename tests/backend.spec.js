@@ -137,6 +137,7 @@ test('a trade request preserves its intent through sign-in and reaches the admin
 test('an introduction submission error keeps the filled form open',async({page})=>{
   await backend(page,{failTrade:true});await signIn(page);
   await page.getByRole('button',{name:'Visit website',exact:true}).click();
+  await page.getByRole('navigation',{name:'Website navigation'}).getByRole('link',{name:'Meet buyers and sellers',exact:true}).click();
   await page.getByRole('button',{name:'Find sellers',exact:true}).click();
   const dialog=page.getByRole('dialog',{name:'Find sellers for your business'});
   for(const [name,value] of Object.entries({business:'Real Seed Business',contact:'Seed Owner',email:'owner@example.com',phone:'+254700000000',location:'Nairobi',products:'Fertilizer',quantity:'50 bags'}))await dialog.locator(`[name="${name}"]`).fill(value);
