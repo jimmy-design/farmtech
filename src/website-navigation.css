@@ -48,9 +48,9 @@
 @media(min-width:1201px) {
   .ft-site .site-nav { display: flex; flex-wrap: nowrap; gap: clamp(12px, 1.2vw, 20px); min-height: 86px; height: auto; padding-top: 15px; padding-bottom: 15px; }
   .ft-site .site-nav > .site-brand > .brand-artwork { width: clamp(165px, 13.2vw, 210px); }
-  .ft-site .site-links { display: flex; flex-direction: row; align-items: center; flex-shrink: 0; gap: clamp(12px, 1.1vw, 18px); }
+  .ft-site .site-links { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; flex-shrink: 1; min-width: 0; gap: 6px clamp(12px, 1.1vw, 18px); }
   .ft-site .site-links > a,
-  .ft-site .site-solutions-menu > summary { font-size: clamp(16px, 1.25vw, 19.5px); line-height: 1.5; letter-spacing: -.25px; font-weight: 700; }
+  .ft-site .site-solutions-menu > summary { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.5; letter-spacing: -.25px; font-weight: 700; }
   .ft-site .site-solutions-menu > summary { gap: 4px; white-space: nowrap; }
   .ft-site .site-nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
   .ft-site .site-nav-actions > .site-login,

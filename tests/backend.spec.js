@@ -4,7 +4,7 @@ const uid='00000000-0000-4000-8000-000000000001';
 const bid='00000000-0000-4000-8000-000000000002';
 const products=[{id:'agri-credit-line',name:'Agri credit line',description:'Working capital',max_amount:500000,active:true,sort_order:1}];
 
-async function backend(page,{role='customer',pending=false,failLoad=false}={}) {
+async function backend(page,{role='customer',pending=false,failLoad=false,failTrade=false}={}) {
   const calls=[];
   const business={id:bid,owner_id:uid,name:'Real Seed Business',email:'owner@example.com',credit_limit:10000,verified:true};
   const applications=pending?[{id:'application-1',reference:'FT-2026-000001',business_id:bid,product_id:'agri-credit-line',amount:4000,purpose:'Seeds order',partner_name:'Supplier',term_days:30,status:'pending',details:{county:'Nairobi'},products:{name:'Agri credit line'},businesses:{name:business.name},facilities:null}]:[];
@@ -21,6 +21,7 @@ async function backend(page,{role='customer',pending=false,failLoad=false}={}) {
     if(path==='/auth/v1/logout')return reply({});
     if(path.includes('/rpc/')){
       const name=path.split('/').at(-1);calls.push({name,body});
+      if(name==='create_support_ticket'&&failTrade)return reply({message:'Unable to save introduction request',code:'P0001'},400);
       if(name==='submit_application'){
         if(body.payload.amount>500000)return reply({message:'Amount exceeds this product limit',code:'P0001'},400);
         applications.unshift({id:'application-2',reference:'FT-2026-000002',business_id:bid,product_id:'agri-credit-line',amount:body.payload.amount,purpose:body.payload.purpose,partner_name:body.payload.partner_name,status:'pending',details:{},products:{name:'Agri credit line'},businesses:{name:business.name},facilities:null});
@@ -109,4 +110,38 @@ test('connection failures show retry and never reveal demo records',async({page}
   await expect(page.getByRole('button',{name:'Retry',exact:true})).toBeVisible();
   await expect(page.locator('body')).not.toContainText('Greenfield Agri Supplies');
   await expect(page.locator('body')).not.toContainText('995,000');
+});
+
+test('a trade request preserves its intent through sign-in and reaches the admin support API',async({page})=>{
+  const state=await backend(page);
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Website navigation'}).getByRole('link',{name:'Meet buyers and sellers',exact:true}).click();
+  await page.getByRole('button',{name:'Find buyers',exact:true}).click();
+  const login=page.getByRole('dialog',{name:'Account access'});
+  await login.getByLabel('Email address').fill('owner@example.com');
+  await login.getByLabel('Password',{exact:true}).fill('test-password');
+  await login.getByRole('button',{name:'Sign in',exact:true}).click();
+  const dialog=page.getByRole('dialog',{name:'Find buyers for your products'});
+  await expect(dialog).toBeVisible();
+  for(const [name,value] of Object.entries({business:'Real Seed Business',contact:'Seed Owner',email:'owner@example.com',phone:'+254700000000',location:'Nakuru',products:'Certified maize seed',quantity:'100 bags weekly'}))await dialog.locator(`[name="${name}"]`).fill(value);
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button',{name:'Request introduction'}).click();
+  await expect(dialog).toHaveCount(0);
+  const request=state.calls.find(c=>c.name==='create_support_ticket');
+  expect(request.body.subject).toBe('Trade introduction: looking for buyers');
+  expect(request.body.message).toContain('Certified maize seed');
+  expect(request.body.message).toContain('Nakuru');
+  expect(await page.evaluate(()=>localStorage.getItem('farmtech-introductions'))).toBeNull();
+});
+
+test('an introduction submission error keeps the filled form open',async({page})=>{
+  await backend(page,{failTrade:true});await signIn(page);
+  await page.getByRole('button',{name:'Visit website',exact:true}).click();
+  await page.getByRole('button',{name:'Find sellers',exact:true}).click();
+  const dialog=page.getByRole('dialog',{name:'Find sellers for your business'});
+  for(const [name,value] of Object.entries({business:'Real Seed Business',contact:'Seed Owner',email:'owner@example.com',phone:'+254700000000',location:'Nairobi',products:'Fertilizer',quantity:'50 bags'}))await dialog.locator(`[name="${name}"]`).fill(value);
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button',{name:'Request introduction'}).click();
+  await expect(dialog.getByRole('alert')).toContainText('Unable to save introduction request');
+  await expect(dialog.locator('[name="products"]')).toHaveValue('Fertilizer');
 });

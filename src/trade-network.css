@@ -1,0 +1,19 @@
+.trade-network { border-top: 1px solid var(--border); }
+.trade-network-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.trade-network-options article { display: flex; flex-direction: column; align-items: flex-start; padding: 30px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+.trade-network-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); }
+.trade-network-options h3 { font-size: 26px; line-height: 1.4; margin: 20px 0 12px; }
+.trade-network-options p { font-size: 18px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 24px; }
+.trade-network-options .site-link-button { margin-top: auto; font-size: 17px; }
+.ft-site .trade-network-note { display: flex; align-items: flex-start; gap: 12px; margin-top: 24px; font-size: 16px; line-height: 1.7; color: var(--text-muted); }
+.trade-network-note svg { flex-shrink: 0; margin-top: 4px; color: var(--brand); }
+.trade-introduction-modal { width: 560px; }
+.trade-introduction-modal h2 { line-height: 1.3; }
+.trade-introduction-modal .trade-consent { flex-direction: row; align-items: flex-start; line-height: 1.6; }
+.trade-consent input { flex-shrink: 0; margin-top: 4px; accent-color: var(--brand); }
+.support-item > p { white-space: pre-line; }
+@media(max-width:720px) {
+  .trade-network-options { grid-template-columns: 1fr; gap: 18px; }
+  .trade-network-options article { padding: 24px; }
+  .trade-network-options h3 { font-size: 23px; }
+}

@@ -12,6 +12,7 @@ import * as api from './lib/farmtech';
 import useWorkspace from './useWorkspace';
 import AuthModal from './AuthModal';
 import WorkspaceModal from './WorkspaceModal';
+import {TradeIntroductionModal} from './TradeNetwork';
 import {BusinessPanel, RepaymentPanel, SupportPanel} from './WorkspacePanels';
 
 const money=n=>'KES '+Number(n).toLocaleString('en-KE');
@@ -60,11 +61,17 @@ function App(){
  if(!demoEnabled&&page!=='Website'&&workspace.session&&!workspace.profile)return <div className="workspace-loading"><h2>{workspace.error?'Unable to load your workspace':'Loading your workspace…'}</h2>{workspace.error&&<p role="alert">{workspace.error}</p>}<button className="outline" onClick={workspace.refresh}>Retry</button><button className="text-btn" onClick={()=>setPage('Website')}>Back to website</button><button className="text-btn" onClick={async()=>{try{await checked(supabase.auth.signOut());setPage('Website')}catch(e){notify(e.message)}}}>Sign out</button>{renderModal()}</div>;
  if(page==='Website'||(!demoEnabled&&!workspace.session))return <Website signedIn={!demoEnabled&&Boolean(workspace.session)} openModal={setModal} navigate={navigate}>{renderModal()}</Website>;
  function renderModal(){
+ if(modal?.trade&&(demoEnabled||workspace.session))return <TradeIntroductionModal key={modal.trade} side={modal.trade} businessName={business?.name} email={workspace.session?.user.email} demo={demoEnabled} onClose={()=>setModal(null)} onSubmit={async values=>{
+   if(demoEnabled){const saved=JSON.parse(localStorage.getItem('farmtech-introductions')||'[]');localStorage.setItem('farmtech-introductions',JSON.stringify([{...values,side:modal.trade,id:crypto.randomUUID(),createdAt:new Date().toISOString()},...saved]));}
+   else await api.createTicket({subject:modal.trade==='buyer'?'Trade introduction: looking for sellers':'Trade introduction: looking for buyers',message:[`Business: ${values.business}`,`Contact: ${values.contact}`,`Email: ${values.email}`,`Phone: ${values.phone}`,`Location: ${values.location}`,`Products: ${values.products}`,`Quantity / capacity: ${values.quantity}`].join('\n')});
+   setModal(null);notify(demoEnabled?'Demo introduction request saved in this browser':'Your trade introduction request has been sent to our team');
+   if(!demoEnabled)await workspace.refresh();
+ }}/>;
  if(!demoEnabled){
   if(workspace.recovering)return <AuthModal key="recovery" recovering onClose={workspace.finishRecovery} onSuccess={()=>{workspace.finishRecovery();setPage('Overview');notify('Password updated');}}/>;
   const close=()=>{if(!submittingRef.current){setModal(null);setApplicationError('');}};
   return <>{toast&&<div className="toast" role="status"><CircleCheck size={19}/>{toast}</div>}{modal&&(
-   !workspace.session?<AuthModal onClose={close} onSuccess={()=>{if(modal==='apply'||modal==='request')setModal(modal);else{setModal(null);setPage('Overview');}}}/>:
+   !workspace.session?<AuthModal onClose={close} onSuccess={()=>{if(modal==='apply'||modal==='request'||modal?.trade)setModal(modal);else{setModal(null);setPage('Overview');}}}/>:
    modal==='apply'?<ApplicationModal onClose={close} onSubmit={submit} busy={submitting} error={applicationError}/>:
    <WorkspaceModal key={typeof modal==='string'?modal:JSON.stringify(modal)} modal={modal==='login'?'account':modal} onClose={close} onSubmit={saveLive} workspace={workspace} rows={facilityRows}/>
   )}</>;

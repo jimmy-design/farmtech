@@ -9,7 +9,7 @@ test('desktop menus fit directly and Solutions links to each product', async ({p
   const nav = page.getByRole('navigation', {name:'Website navigation'});
   for (const width of [1280, 1440, 1920]) {
     await page.setViewportSize({width,height:1000});
-    for (const name of ['Sectors we serve','How it works','About us','Resources','FAQs','Contact']) {
+    for (const name of ['Sectors we serve','Meet buyers and sellers','How it works','About us','Resources','FAQs','Contact']) {
       await expect(nav.getByRole('link', {name,exact:true})).toBeVisible();
     }
     expect(await page.locator('.site-nav').evaluate(e => {
@@ -26,6 +26,31 @@ test('desktop menus fit directly and Solutions links to each product', async ({p
   await expect(page).toHaveURL(/#solution-supplier-financing$/);
   await expect(page.locator('#solution-supplier-financing')).toBeInViewport();
   await expect(nav.locator('details')).not.toHaveAttribute('open','');
+});
+
+test('mobile buyers and sellers menu opens introduction forms and saves a demo request',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await page.getByRole('button',{name:'Visit website'}).click();
+  await page.getByRole('button',{name:'Toggle navigation'}).click();
+  await page.getByRole('navigation',{name:'Website navigation'}).getByRole('link',{name:'Meet buyers and sellers',exact:true}).click();
+  await expect(page).toHaveURL(/#buyers-and-sellers$/);
+  await expect(page.getByRole('button',{name:'Toggle navigation'})).toHaveAttribute('aria-expanded','false');
+  await page.getByRole('button',{name:'Find sellers',exact:true}).click();
+  const dialog=page.getByRole('dialog',{name:'Find sellers for your business'});
+  await expect(dialog).toBeVisible();
+  expect(await dialog.locator('form').evaluate(e=>e.checkValidity())).toBeFalsy();
+  for(const [name,value] of Object.entries({business:'Test Trading',contact:'Test Buyer',email:'buyer@example.com',phone:'+254700000000',location:'Nairobi',products:'Maize',quantity:'500 kg weekly'}))await dialog.locator(`[name="${name}"]`).fill(value);
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button',{name:'Request introduction'}).click();
+  await expect(dialog).toHaveCount(0);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('farmtech-introductions'))[0])).toMatchObject({side:'buyer',products:'Maize',quantity:'500 kg weekly'});
+  await page.getByRole('button',{name:'Find buyers',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Find buyers for your products'})).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Find buyers',exact:true})).toBeFocused();
+  await expect(page.locator('body')).toHaveJSProperty('scrollWidth',390);
 });
 
 test('expanded application validates business details and submits the demo', async ({page}) => {
