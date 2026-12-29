@@ -94,4 +94,4 @@ npm run test:e2e
 
 This backend records financing and repayment workflows, but it is not a payment processor. Bank/M-PESA collection, disbursement, provider webhooks, reconciliation, interest/fee accounting, amortization, automated underwriting, and identity-verification providers are not connected. Product ceilings are illustrative until configured for an approved lending operation. The transaction table records principal activity, not a complete accounting general ledger.
 
-Landscape photography is loaded from Unsplash. The UI uses system fonts and Lucide outline icons.
+The banner uses the user-supplied market photo stored locally in `public/images/market-vendor.png`. Other photography is loaded from Unsplash. The UI uses system fonts and Lucide outline icons.

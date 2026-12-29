@@ -19,7 +19,7 @@
   width: 72%;
   height: 100%;
   object-fit: cover;
-  object-position: center 58%;
+  object-position: center top;
   z-index: -2;
 }
 .site-banner-hero::after {
