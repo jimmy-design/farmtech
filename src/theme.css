@@ -92,18 +92,19 @@ button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 .ft-site .site-announcement a { color: #1b994b; }
 .ft-site .site-hero.site-banner-hero { background: #f8fafc; border-color: var(--border); }
 .ft-site .site-banner-hero::after {
-  background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 42%, #f8fafcf5 65%, #f8fafcbd 76%, transparent 88%);
+  background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 36%, #f8fafcd9 50%, #f8fafc80 62%, #f8fafc26 72%, transparent 80%);
 }
 @media (max-width: 1100px) {
   .ft-site .site-banner-hero::after {
-    background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 50%, #f8fafcf2 82%, #f8fafc33 100%);
+    background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 36%, #f8fafcd9 55%, #f8fafc80 75%, #f8fafc1a 100%);
   }
 }
 @media (max-width: 600px) {
   .ft-site .site-banner-hero::after {
-    background: linear-gradient(90deg, #f8fafcfa, #f8fafce8);
+    background: linear-gradient(90deg, #f8fafcf5 0%, #f8fafcd9 65%, #f8fafcb3 100%);
   }
 }
+.ft-site .site-banner-copy > p { color: var(--text); text-shadow: 0 1px 2px #f8fafccc; }
 .ft-site .site-banner-copy h1 span, .ft-site .site-hero em { color: var(--brand); }
 .ft-site .site-final-cta { background: #082f49; color: #fff; }
 .ft-site .site-final-cta h2 { color: #fff; }
