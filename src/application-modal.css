@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #e2e9db;
+  border: 1px solid #e9dbdc;
   border-radius: 14px;
   background: #fff;
 }
@@ -16,24 +16,24 @@
   align-items: center;
   gap: 22px;
   padding: 22px 30px;
-  border-bottom: 1px solid #e6ecdf;
+  border-bottom: 1px solid #ecdfe0;
   flex-shrink: 0;
 }
 .application-header .brand-artwork { width: 180px; }
-.application-header > span:not(.brand-artwork) { color: #8a987a; font-size: 11px; letter-spacing: 1.5px; }
+.application-header > span:not(.brand-artwork) { color: #987a7c; font-size: 11px; letter-spacing: 1.5px; }
 .application-header > button { margin-left: auto; flex-shrink: 0; }
 .application-modal form.application-form { display: flex; flex-direction: column; gap: 0; margin: 0; min-height: 0; overflow: hidden; }
 .application-body { overflow-y: auto; overscroll-behavior: contain; padding: 26px 30px; }
-.application-section + .application-section { padding-top: 25px; margin-top: 25px; border-top: 1px solid #e7ecdf; }
+.application-section + .application-section { padding-top: 25px; margin-top: 25px; border-top: 1px solid #ecdfe0; }
 .application-section-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 21px; }
-.application-section-heading > span { display: grid; place-items: center; height: 36px; width: 36px; background: #eef4e6; border: 1px solid #dfe9d3; color: #809866; border-radius: 9px; flex-shrink: 0; }
+.application-section-heading > span { display: grid; place-items: center; height: 36px; width: 36px; background: #f4e6e7; border: 1px solid #e9d3d4; color: #986669; border-radius: 9px; flex-shrink: 0; }
 .application-modal .application-section-heading h2 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.4px; }
-.application-section-heading p { font-size: 13px; line-height: 1.6; color: #8d9b7f; margin-top: 4px; }
-.application-section-heading > small { margin-left: auto; color: #adb99d; font-size: 13px; }
+.application-section-heading p { font-size: 13px; line-height: 1.6; color: #9b7f81; margin-top: 4px; }
+.application-section-heading > small { margin-left: auto; color: #b99d9f; font-size: 13px; }
 .application-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 19px 22px; }
-.application-modal .application-fields > label { display: block; font-size: 15px; line-height: 1.6; font-weight: 500; color: #627653; }
-.application-fields .required-mark { color: #88a466; margin-left: 2px; }
-.application-fields .optional-label { color: #a0ac94; font-size: 11px; font-weight: 400; margin-left: 6px; }
+.application-modal .application-fields > label { display: block; font-size: 15px; line-height: 1.6; font-weight: 500; color: #765355; }
+.application-fields .required-mark { color: #a4666a; margin-left: 2px; }
+.application-fields .optional-label { color: #ac9496; font-size: 11px; font-weight: 400; margin-left: 6px; }
 .application-modal .application-fields input,
 .application-modal .application-fields select,
 .application-modal .application-fields textarea {
@@ -41,26 +41,26 @@
   width: 100%;
   min-width: 0;
   margin-top: 7px;
-  border: 1px solid #dfe7d6;
-  background: #fbfcf9;
+  border: 1px solid #e7d6d7;
+  background: #fcf9f9;
   padding: 11px 13px;
   border-radius: 6px;
-  color: #385431;
+  color: #543133;
   font-size: 16px;
   line-height: 1.5;
 }
-.application-modal input::placeholder,.application-modal textarea::placeholder { color: #a4ae99; opacity: 1; }
+.application-modal input::placeholder,.application-modal textarea::placeholder { color: #ae999a; opacity: 1; }
 .application-modal .application-fields select { text-overflow: ellipsis; padding-right: 26px; }
 .application-modal .application-fields textarea { min-height: 85px; resize: vertical; }
 .application-fields .application-wide { grid-column: 1 / -1; }
-.application-modal .application-consent { display: flex; flex-direction: row; align-items: flex-start; gap: 11px; margin-top: 25px; color: #849575; font-size: 13px; font-weight: 400; line-height: 1.7; }
-.application-modal .application-consent input { width: 17px; height: 17px; margin: 3px 0 0; padding: 0; flex-shrink: 0; accent-color: #315b3c; }
-.application-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 30px; background: #f8faf4; border-top: 1px solid #e5ecdc; flex-shrink: 0; }
-.application-footer > span { color: #98a58a; font-size: 12px; line-height: 1.5; }
-.application-footer > span b { font-weight: 500; color: #7f9a61; }
+.application-modal .application-consent { display: flex; flex-direction: row; align-items: flex-start; gap: 11px; margin-top: 25px; color: #957577; font-size: 13px; font-weight: 400; line-height: 1.7; }
+.application-modal .application-consent input { width: 17px; height: 17px; margin: 3px 0 0; padding: 0; flex-shrink: 0; accent-color: #5b3134; }
+.application-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 30px; background: #faf4f4; border-top: 1px solid #ecdcdd; flex-shrink: 0; }
+.application-footer > span { color: #a58a8c; font-size: 12px; line-height: 1.5; }
+.application-footer > span b { font-weight: 500; color: #9a6165; }
 .application-footer > div { display: flex; gap: 18px; align-items: center; }
 .application-modal .application-footer .primary { margin: 0; padding: 12px 18px; font-size: 15px; line-height: 1.5; }
-.application-cancel { border: 0; background: none; color: #81926e; padding: 9px 0; font-size: 14px; }
+.application-cancel { border: 0; background: none; color: #926e70; padding: 9px 0; font-size: 14px; }
 @media(max-width:600px) {
   .application-backdrop { padding: 12px; }
   .modal.application-modal { max-width: calc(100vw - 24px); max-height: 95vh; max-height: 95dvh; border-radius: 10px; }

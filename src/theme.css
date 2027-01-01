@@ -1,9 +1,9 @@
-/* Pamoney-inspired presentation. Existing component geometry is preserved. */
+/* Shared coral brand palette for the public site and business workspace. */
 :root {
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --brand: #1b994b;
-  --brand-hover: #157c3c;
-  --brand-soft: #edf8f0;
+  --brand: #ff444f;
+  --brand-hover: #e83441;
+  --brand-soft: #fff0f1;
   --text: #111827;
   --text-secondary: #475569;
   --text-muted: #64748b;
@@ -18,7 +18,7 @@ h1, h2, h3, h4, button, input, select, textarea,
   font-family: inherit;
 }
 .app, .ft-site, .modal { color: var(--text); }
-.ft-site { --ink: #111827; --muted: #64748b; --lime: #d9f0e1; background: #fff; }
+.ft-site { --ink: #111827; --muted: #64748b; --lime: #ffe1e4; background: #fff; }
 .sidebar, .topbar, .workspace, .stat-card, .product-card,
 .transactions-section, .partner-card, .solution-tile, .sector-card,
 .resource-card, .site-solution-links, .modal.application-modal {
@@ -31,7 +31,7 @@ h1, h2, h3, h4, button, input, select, textarea,
   border-color: var(--brand);
   color: #fff;
 }
-.primary:hover, .ft-site .site-button:hover { background: #157c3c; }
+.primary:hover, .ft-site .site-button:hover { background: #e83441; }
 .outline, .text-btn, .website-link, .approve,
 .product-limit strong, .growth-box button, .growth-banner button,
 .ft-site .site-link-button, .ft-site .site-login,
@@ -54,7 +54,7 @@ h1, h2, h3, h4, button, input, select, textarea,
 .growth-banner h2, .ft-site .site-banner-copy h1 {
   color: var(--text);
 }
-.nav-item.selected { background: #d9f0e1; color: var(--brand-hover); }
+.nav-item.selected { background: #ffe1e4; color: var(--brand-hover); }
 .nav-item.selected::before, .live-dot { background: var(--brand); }
 .business-icon, .product-icon, .product-card:nth-child(n) .product-icon,
 .stat-icon.mint, .transaction-icon, .transaction-icon.paid,
@@ -62,34 +62,34 @@ h1, h2, h3, h4, button, input, select, textarea,
 .ft-site .solution-top > span, .ft-site .sector-filters > button.active {
   background: var(--brand-soft);
   color: var(--brand-hover);
-  border-color: #b5dfc5;
+  border-color: #dfb5b8;
 }
 .stat-icon.peach, .due-tag { background: #fffbeb; color: #b45309; }
 .positive, .badge.active, .badge.repaid { color: var(--brand-hover); }
-.badge.active, .badge.repaid { background: #d9f0e1; }
+.badge.active, .badge.repaid { background: #ffe1e4; }
 .badge.pending { background: #fffbeb; color: #b45309; }
 .credit-card { background: #082f49; border-color: #082f49; color: #fff; }
 .credit-card .balance, .credit-split strong { color: #fff; }
 .credit-card > p, .credit-split span, .credit-footer > span,
 .card-top > span:first-child { color: #cbd5e1; }
-.credit-approved { background: #14532d; color: #d9f0e1; }
+.credit-approved { background: #531418; color: #ffe1e4; }
 .credit-progress { background: #334155; }
 .credit-progress > div, .mini-bars i { background: var(--brand) !important; }
 .credit-footer { border-color: #334155; background: #ffffff08; }
-.credit-footer button { color: #1b994b; }
-.growth-box, .growth-banner { background: #edf8f0; border-color: #d9f0e1; }
+.credit-footer button { color: #ff444f; }
+.growth-box, .growth-banner { background: #fff0f1; border-color: #ffe1e4; }
 .growth-banner h2 > span { color: var(--brand); }
-.growth-banner .banner-text { background: linear-gradient(90deg, #edf8f0 20%, #edf8f0bd 68%, #edf8f000); }
+.growth-banner .banner-text { background: linear-gradient(90deg, #fff0f1 20%, #f8edeebd 68%, #f8edee00); }
 .growth-box > span, .mini-spark { color: var(--brand); }
 thead { background: #f8fafc; }
 th { color: var(--text-muted); }
 thead, td, .product-limit, .main-footer, .application-header,
 .application-footer, .application-section { border-color: var(--border); }
 input, select, textarea { background: #fff; color: var(--text); border-color: var(--border); }
-input:focus, select:focus, textarea:focus { outline-color: #1b994b; }
+input:focus, select:focus, textarea:focus { outline-color: #ff444f; }
 button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 .ft-site .site-announcement { background: #082f49; color: #fff; }
-.ft-site .site-announcement a { color: #1b994b; }
+.ft-site .site-announcement a { color: #ff444f; }
 .ft-site .site-hero.site-banner-hero { background: #f8fafc; border-color: var(--border); }
 .ft-site .site-banner-hero::after {
   background: linear-gradient(90deg, #f8fafc 0%, #f8fafc 36%, #f8fafcd9 50%, #f8fafc80 62%, #f8fafc26 72%, transparent 80%);
@@ -109,7 +109,7 @@ button:focus-visible, a:focus-visible { outline-color: var(--brand); }
 .ft-site .site-final-cta { background: #082f49; color: #fff; }
 .ft-site .site-final-cta h2 { color: #fff; }
 .ft-site .site-final-cta p, .ft-site .site-final-cta > small { color: #cbd5e1; }
-.ft-site .site-final-cta .site-kicker { color: #1b994b; }
+.ft-site .site-final-cta .site-kicker { color: #ff444f; }
 /* Match the reference's Feather-style rounded outline icons. */
 .lucide { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .product-card-top > svg, .stat-icon svg, .business-icon svg,

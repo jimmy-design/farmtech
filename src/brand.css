@@ -33,3 +33,5 @@
 @media(max-width:600px) {
   .ft-site .site-brand > .brand-artwork { width: 235px; }
 }
+/* Align the supplied logo artwork with the coral interface palette. */
+.brand-artwork > img { filter: hue-rotate(235deg) saturate(1.25); }

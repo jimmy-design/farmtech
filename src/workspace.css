@@ -1,5 +1,5 @@
 .form-error { color: #b91c1c; background: #fef2f2; padding: 12px; line-height: 1.5; margin: 12px 0; font-size: 13px; }
-.form-success { color: #166534; background: #f0fdf4; padding: 12px; line-height: 1.5; margin: 12px 0; font-size: 13px; }
+.form-success { color: #65161b; background: #fcf1f1; padding: 12px; line-height: 1.5; margin: 12px 0; font-size: 13px; }
 .auth-options { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
 .workspace-modal .checkbox-label { flex-direction: row; align-items: center; }
 .workspace-modal .detail { line-height: 1.5; overflow-wrap: anywhere; }
